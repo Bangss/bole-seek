@@ -1,0 +1,14 @@
+{
+  "database": {
+    "url": "postgresql+psycopg://user:password@127.0.0.1:5432/bole_seek"
+  },
+  "model": {
+    "mode": "mock",
+    "name": "qwen-plus",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key": "",
+    "verify_ssl": true,
+    "timeout": 120,
+    "reasoning_effort": ""
+  }
+}

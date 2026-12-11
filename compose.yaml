@@ -1,0 +1,18 @@
+services:
+  app:
+    image: ${BOLE_IMAGE:-bangss/bole-seek:1.0.0}
+    restart: unless-stopped
+    environment:
+      BOLE_DATABASE_URL: ${BOLE_DATABASE_URL:?Set BOLE_DATABASE_URL at runtime}
+      BOLE_ALLOWED_HOSTS: ${BOLE_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      BOLE_AUTH_USER: ${BOLE_AUTH_USER:?Set BOLE_AUTH_USER for public access}
+      BOLE_AUTH_PASSWORD: ${BOLE_AUTH_PASSWORD:?Set BOLE_AUTH_PASSWORD for public access}
+    ports:
+      - "0.0.0.0:9000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - app-data:/app/.local/data
+
+volumes:
+  app-data:
